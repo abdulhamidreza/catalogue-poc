@@ -1,13 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import type { Product } from "../types.js";
 import type { ProductSource } from "./ProductSource.js";
 
-const defaultPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../data/products.json",
-);
+const defaultPath = path.join(process.cwd(), "data/products.json");
 
 export class FixtureSource implements ProductSource {
   readonly name = "fixture" as const;

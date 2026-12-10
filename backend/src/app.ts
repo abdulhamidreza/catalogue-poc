@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import express, { type ErrorRequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import type { AppConfig } from "./config.js";
@@ -24,10 +23,7 @@ export type AppDeps = {
   fetchImage?: typeof fetch;
 };
 
-const placeholderPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../data/placeholder.png",
-);
+const placeholderPath = path.join(process.cwd(), "data/placeholder.png");
 const imagePath = /^\/products\/[^/]+\/image$/;
 let placeholder: Promise<Buffer> | undefined;
 
@@ -40,6 +36,9 @@ export function createApp(deps: AppDeps) {
   const images = new ImageCache(deps.fetchImage, deps.config.imageTimeoutMs);
   const app = express();
   app.disable("x-powered-by");
+  if (deps.config.trustProxy) {
+    app.set("trust proxy", 1);
+  }
   app.use(express.json({ limit: "32kb" }));
 
   app.get("/health", (_req, res) => {

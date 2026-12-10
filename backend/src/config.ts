@@ -11,6 +11,7 @@ export type AppConfig = {
   enquiryRateLimitMax: number;
   imageRateLimitMax: number;
   imageTimeoutMs: number;
+  trustProxy: boolean;
 };
 
 function intFrom(value: string | undefined, fallback: number): number {
@@ -37,5 +38,6 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): AppConfig {
     enquiryRateLimitMax: intFrom(env.ENQUIRY_RATE_LIMIT_MAX, 10),
     imageRateLimitMax: intFrom(env.IMAGE_RATE_LIMIT_MAX, 300),
     imageTimeoutMs: intFrom(env.IMAGE_TIMEOUT_MS, 20_000),
+    trustProxy: env.TRUST_PROXY === "1" || env.TRUST_PROXY === "true",
   };
 }
