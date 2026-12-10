@@ -7,7 +7,7 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "bundle:lambda": "rm -rf dist-lambda && esbuild src/lambda.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist-lambda/index.cjs && mkdir -p dist-lambda/data && cp data/placeholder.png data/products.json dist-lambda/data/"
+    "bundle:lambda": "rm -rf dist-lambda && esbuild src/lambda.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist-lambda/index.cjs && mkdir -p dist-lambda/data/images && cp data/placeholder.png data/products.json dist-lambda/data/ && if [ -d /tmp/catalogue-images ]; then cp /tmp/catalogue-images/*.png dist-lambda/data/images/; fi && if [ -d data/images ]; then cp data/images/*.png dist-lambda/data/images/; fi"
   },
   "dependencies": {
     "express": "^4.21.2",

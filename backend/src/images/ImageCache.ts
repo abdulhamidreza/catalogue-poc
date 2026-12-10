@@ -39,7 +39,7 @@ export class ImageCache {
 
   private async load(url: string): Promise<CachedImage | null> {
     try {
-      const upstream = await this.fetchImage(url, {
+      const upstream = await this.fetchImage(fetchableUrl(url), {
         headers: { "user-agent": USER_AGENT, accept: "image/*" },
         signal: AbortSignal.timeout(this.timeoutMs),
       });
@@ -55,9 +55,24 @@ export class ImageCache {
       this.images.set(url, image);
       this.failedAt.delete(url);
       return image;
-    } catch {
+    } catch (error) {
+      console.warn("image fetch failed", url, error instanceof Error ? error.message : error);
       this.failedAt.set(url, this.now());
       return null;
     }
+  }
+}
+
+/** Fake Store paths include `+`, which fetch treats as a space unless it is encoded. */
+export function fetchableUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    parsed.pathname = parsed.pathname
+      .split("/")
+      .map((part) => encodeURIComponent(decodeURIComponent(part)))
+      .join("/");
+    return parsed.toString();
+  } catch {
+    return url;
   }
 }

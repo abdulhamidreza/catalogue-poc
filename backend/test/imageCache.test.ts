@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ImageCache } from "../src/images/ImageCache.js";
+import { fetchableUrl, ImageCache } from "../src/images/ImageCache.js";
 
 function countingFetch(respond: () => Promise<Response>) {
   const calls: RequestInit[] = [];
@@ -24,6 +24,12 @@ describe("image cache", () => {
     expect(second).toBe(first);
     expect(third).toBe(first);
     expect(new Headers(calls[0]?.headers).get("user-agent")).toContain("Mozilla");
+  });
+
+  it("encodes plus signs in Fake Store image paths", () => {
+    expect(fetchableUrl("https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png")).toBe(
+      "https://fakestoreapi.com/img/71kWymZ%2Bc%2BL._AC_SX679_t.png",
+    );
   });
 
   it("backs off after a failure and retries once the back-off has passed", async () => {

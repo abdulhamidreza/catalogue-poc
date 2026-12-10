@@ -32,6 +32,15 @@ function placeholderImage(): Promise<Buffer> {
   return placeholder;
 }
 
+async function packagedImage(id: number): Promise<{ bytes: Buffer; type: string } | null> {
+  const file = path.join(process.cwd(), "data/images", `${id}.png`);
+  try {
+    return { bytes: await readFile(file), type: "image/png" };
+  } catch {
+    return null;
+  }
+}
+
 export function createApp(deps: AppDeps) {
   const images = new ImageCache(deps.fetchImage, deps.config.imageTimeoutMs);
   const app = express();
@@ -131,7 +140,7 @@ export function createApp(deps: AppDeps) {
         res.status(404).json({ error: "Image not found." });
         return;
       }
-      const image = await images.get(product.image);
+      const image = (await packagedImage(id)) ?? (await images.get(product.image));
       if (!image) {
         res.setHeader("Content-Type", "image/png");
         res.setHeader("Cache-Control", "no-store");
