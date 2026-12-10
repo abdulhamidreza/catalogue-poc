@@ -75,3 +75,4 @@ GitHub Actions runs the backend tests, the Android unit tests, and uploads a deb
 - [docs/test-plan.md](docs/test-plan.md)
 - [docs/architecture.md](docs/architecture.md)
 - [docs/benchmark.md](docs/benchmark.md)
+- [docs/session-analysis.md](docs/session-analysis.md) time, models, agents, and the pull request stack

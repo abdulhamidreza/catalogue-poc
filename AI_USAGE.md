@@ -2,9 +2,9 @@
 
 ## Tools and models
 
-- Grok 4.7 in Cursor planned the repository and wrote the implementation.
-- Composer 2.5 creates the pull requests.
-- Two Grok 4.6 reviews read the submission diff, and Grok 4.7 accepts or rejects their comments. That pass is recorded at the bottom of this file after it runs.
+- Grok 4.7 in Cursor planned the repository, wrote the implementation, opened the pull requests, and applied the review verdict.
+- Composer 2.5 was the planned model for pull requests and test runs. It was not used. Those commands ran in the Grok 4.7 session.
+- Two Grok 4.6 reviews read the submission diff. The same Grok 4.7 session decided which comments to apply. The clock, the models, and the pull request stack are in [docs/session-analysis.md](docs/session-analysis.md).
 
 Instruction files committed with the repo: [AGENTS.md](AGENTS.md) and [.cursor/skills/catalogue-poc/SKILL.md](.cursor/skills/catalogue-poc/SKILL.md). The spec is [docs/spec.md](docs/spec.md).
 
@@ -26,12 +26,7 @@ Instruction files committed with the repo: [AGENTS.md](AGENTS.md) and [.cursor/s
 
 ## Time
 
-| Phase | Rough time |
-| --- | --- |
-| Planning and reading the brief | 45 minutes |
-| Building | about 2 hours |
-| Testing | about 30 minutes, overlapping the end of the build |
-| Reviewing | about 20 minutes |
+The clock is in [docs/session-analysis.md](docs/session-analysis.md). Short version: 15 minutes to read the email at 11:00, about an hour of morning scope questions, then about 50 minutes from the 10:25 PM restart through the emulator. Together that is about 2 hours, inside the brief's 2–3 hour box. A line written during the build that said "about 2 hours building" was a guess and is withdrawn.
 
 ## Review verdict
 
@@ -46,4 +41,4 @@ Two independent reviews read the tip, one for acceptance behaviour and one for s
 
 Left as written: a full HTTP-status map on the form, and an enquiry-specific rate-limit test. The generic error already avoids claiming the email was sent.
 
-The brief's box is 2–3 hours. This submission is over that box. The extra time is the multi-module split, the home cache, Maestro flows, and the CI APK, which are called out in [DECISIONS.md](DECISIONS.md). The five acceptance criteria do not depend on those extras.
+The brief's box is 2–3 hours. The elapsed sessions are about 2 hours, so this is inside the box. The multi-module split, home cache, Maestro flows, and CI APK are still called out in [DECISIONS.md](DECISIONS.md), because they are extras on the five acceptance criteria even though they fit in the clock.
