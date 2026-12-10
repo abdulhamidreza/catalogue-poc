@@ -1,0 +1,12 @@
+appId: com.catalogue.poc
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Silicon Power 256GB SSD"
+    timeout: 20000
+- tapOn: "Silicon Power 256GB SSD"
+- extendedWaitUntil:
+    visible: "Enquire"
+    timeout: 20000
+- assertVisible:
+    id: "enquire_button"

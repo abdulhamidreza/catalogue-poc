@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -65,7 +66,7 @@ private fun ProductDetails(product: Product, onEnquire: () -> Unit) {
         Text(text = "${product.rating} (${product.ratingCount})")
         Text(text = product.category, modifier = Modifier.padding(vertical = 8.dp))
         Text(text = product.description)
-        Button(onClick = onEnquire, modifier = Modifier.padding(top = 16.dp)) {
+        Button(onClick = onEnquire, modifier = Modifier.padding(top = 16.dp).testTag("enquire_button")) {
             Text("Enquire")
         }
     }

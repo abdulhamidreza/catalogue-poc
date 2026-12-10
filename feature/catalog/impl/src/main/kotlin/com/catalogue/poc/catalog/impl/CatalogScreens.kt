@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -48,11 +49,11 @@ fun SearchScreen(onProduct: (Int) -> Unit, viewModel: SearchViewModel = hiltView
             OutlinedTextField(
                 value = viewModel.query,
                 onValueChange = viewModel::onQueryChange,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("search_field"),
                 label = { Text("Search") },
                 singleLine = true,
             )
-            Button(onClick = viewModel::search, modifier = Modifier.padding(top = 8.dp)) {
+            Button(onClick = viewModel::search, modifier = Modifier.padding(top = 8.dp).testTag("search_button")) {
                 Text("Search")
             }
         }

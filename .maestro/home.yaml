@@ -1,0 +1,7 @@
+appId: com.catalogue.poc
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Featured"
+    timeout: 20000
+- assertVisible: "Search"

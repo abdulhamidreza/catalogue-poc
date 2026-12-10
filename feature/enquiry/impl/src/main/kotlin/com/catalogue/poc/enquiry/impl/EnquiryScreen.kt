@@ -11,6 +11,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -57,13 +58,13 @@ fun EnquiryForm(
             Text(text = thankYou, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             return
         }
-        OutlinedTextField(value = name, onValueChange = onName, label = { Text("Name") }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(value = email, onValueChange = onEmail, label = { Text("Email") }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(value = message, onValueChange = onMessage, label = { Text("Message") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = name, onValueChange = onName, label = { Text("Name") }, modifier = Modifier.fillMaxWidth().testTag("enquiry_name"))
+        OutlinedTextField(value = email, onValueChange = onEmail, label = { Text("Email") }, modifier = Modifier.fillMaxWidth().testTag("enquiry_email"))
+        OutlinedTextField(value = message, onValueChange = onMessage, label = { Text("Message") }, modifier = Modifier.fillMaxWidth().testTag("enquiry_message"))
         if (error != null) {
             Text(text = error, color = MaterialTheme.colorScheme.error)
         }
-        Button(onClick = onSubmit, enabled = !submitting) {
+        Button(onClick = onSubmit, enabled = !submitting, modifier = Modifier.testTag("enquiry_submit")) {
             Text(if (submitting) "Sending" else "Submit")
         }
     }

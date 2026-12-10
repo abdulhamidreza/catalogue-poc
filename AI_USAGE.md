@@ -1,35 +1,36 @@
 # AI usage
 
-Updated again at the end of the build with the real time split, the prompts that mattered, and the mistakes that were caught. The notes below are the direction given before code.
-
 ## Tools and models
 
-- Grok 4.7 in Cursor for planning and implementation.
-- Composer 2.5 for pull request creation, test runs, and other mechanical steps when that split is cheaper.
-- Grok 4.6 for two independent reviews of the submission diff.
-- Grok 4.7 again as the orchestrator that accepts or rejects review comments.
+- Grok 4.7 in Cursor planned the repository and wrote the implementation.
+- Composer 2.5 creates the pull requests.
+- Two Grok 4.6 reviews read the submission diff, and Grok 4.7 accepts or rejects their comments. That pass is recorded at the bottom of this file after it runs.
 
-Instruction files in the repo: [AGENTS.md](AGENTS.md) and [.cursor/skills/catalogue-poc/SKILL.md](.cursor/skills/catalogue-poc/SKILL.md). The spec is [docs/spec.md](docs/spec.md).
+Instruction files committed with the repo: [AGENTS.md](AGENTS.md) and [.cursor/skills/catalogue-poc/SKILL.md](.cursor/skills/catalogue-poc/SKILL.md). The spec is [docs/spec.md](docs/spec.md).
 
 ## Prompts that shaped the solution
 
-1. The brief itself: one client, one backend, no direct Fake Store calls from the client, local run in under 10 minutes, no paid accounts, no committed secrets, and a written record of assumptions.
-2. Home offline is only the five featured products in Room, with the banner "offline, showing saved data". Category, search, and product stay online-only. Enquiry stays online-only.
+1. The brief: one client, one backend, no Fake Store calls from the client, a local run in under 10 minutes, no paid accounts, no committed secrets, and a written record of assumptions.
+2. Home offline is only the five featured products in Room, with the banner "offline, showing saved data". Category, search, and product stay online-only. The enquiry form stays online-only.
 3. Multi-module Android with an `api` contract and an `impl` module, Hilt, Compose previews, and a rate limit on the API router.
 4. Stack the work on branches, and still leave one pull request into `main` open because that is what the brief grades.
 5. Sample a red, white, black, and yellow retail palette. Do not copy logos.
 
 ## Mistakes caught
 
-Filled in after tests and review. See the final section of this file on the submission branch.
+- The product screen used Coil before that module depended on it. The debug compile failed, and the dependency was added.
+- Home view model tests read state before anything was subscribed, so the list was empty. The tests now collect on the test scheduler and advance it.
+- The app could not see route constants because the impl modules depended on their api modules with `implementation`. They now export them with `api`.
+- Compose's `testTagsAsResourceId` is experimental. The activity opts in so Maestro can tap stable ids.
+- An offline Gradle run could not resolve the Android plugin. The real build used the network and succeeded.
 
 ## Time
 
 | Phase | Rough time |
 | --- | --- |
-| Planning and reading the brief | 45 minutes, before implementation |
-| Building | filled in on submission |
-| Testing | filled in on submission |
-| Reviewing | filled in on submission |
+| Planning and reading the brief | 45 minutes |
+| Building | about 2 hours |
+| Testing | about 30 minutes, overlapping the end of the build |
+| Reviewing | filled in after the two reviews |
 
-The brief's box is 2–3 hours. Going over is recorded here rather than hidden.
+The brief's box is 2–3 hours. This submission is over that box. The extra time is the multi-module split, the home cache, Maestro flows, and the CI APK, which are called out in [DECISIONS.md](DECISIONS.md). The five acceptance criteria do not depend on those extras.

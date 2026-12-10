@@ -21,6 +21,7 @@ include(
     ":core:model",
     ":core:design",
     ":core:network",
+    ":core:database",
     ":feature:home:api",
     ":feature:home:impl",
     ":feature:catalog:api",

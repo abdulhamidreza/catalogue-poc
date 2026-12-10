@@ -1,0 +1,16 @@
+appId: com.catalogue.poc
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Featured"
+    timeout: 20000
+- tapOn:
+    id: "search_open"
+- tapOn:
+    id: "search_field"
+- inputText: "backpack"
+- tapOn:
+    id: "search_button"
+- extendedWaitUntil:
+    visible: "Fjallraven Foldsack Backpack"
+    timeout: 20000

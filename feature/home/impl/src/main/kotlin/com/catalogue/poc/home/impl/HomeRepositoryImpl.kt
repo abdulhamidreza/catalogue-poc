@@ -1,5 +1,6 @@
 package com.catalogue.poc.home.impl
 
+import com.catalogue.poc.database.FeaturedStore
 import com.catalogue.poc.home.api.HomeContent
 import com.catalogue.poc.home.api.HomeRepository
 import com.catalogue.poc.home.api.HomeSnapshot
@@ -11,22 +12,30 @@ import kotlinx.coroutines.flow.flow
 
 open class HomeRepositoryImpl @Inject constructor(
     private val api: CatalogueApi,
+    private val store: FeaturedStore,
 ) : HomeRepository {
     override fun featured(): Flow<HomeContent> = flow {
         emit(HomeContent.Loading)
         try {
-            val featured = api.featured().products.map { it.toProduct() }
+            val products = api.featured().products.map { it.toProduct() }
+            store.replace(products)
             val categories = runCatching { api.categories().categories }.getOrDefault(emptyList())
             emit(
                 HomeContent.Ready(
-                    HomeSnapshot(products = featured, categories = categories, offline = false),
+                    HomeSnapshot(products = products, categories = categories, offline = false),
                 ),
             )
         } catch (_: Exception) {
-            emit(loadFailure())
+            val saved = runCatching { store.read() }.getOrDefault(emptyList())
+            if (saved.isNotEmpty()) {
+                emit(
+                    HomeContent.Ready(
+                        HomeSnapshot(products = saved, categories = emptyList(), offline = true),
+                    ),
+                )
+            } else {
+                emit(HomeContent.Failed("We couldn't load featured products."))
+            }
         }
     }
-
-    protected open fun loadFailure(): HomeContent =
-        HomeContent.Failed("We couldn't load featured products.")
 }
