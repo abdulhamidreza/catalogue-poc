@@ -58,13 +58,13 @@ data class EnquiryBodyDto(
 
 data class EnquiryAcceptedDto(val status: String)
 
-fun ProductDto.toProduct() = com.catalogue.poc.model.Product(
+fun ProductDto.toProduct(baseUrl: String) = com.catalogue.poc.model.Product(
     id = id,
     title = title,
     price = price,
     description = description,
     category = category,
-    imageUrl = image,
+    imageUrl = if (image.startsWith("/")) baseUrl.trimEnd('/') + image else image,
     rating = rating.rate,
     ratingCount = rating.count,
 )

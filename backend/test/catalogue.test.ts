@@ -55,6 +55,7 @@ describe("catalogue", () => {
     expect(response.status).toBe(200);
     expect(response.body.source).toBe("fixture");
     expect(response.body.products.map((product: Product) => product.id)).toEqual(featuredIds);
+    expect(response.body.products[0].image).toBe("/api/products/11/image");
   });
 
   it("splits a category into top rated and additional", async () => {

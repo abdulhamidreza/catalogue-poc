@@ -5,19 +5,22 @@ import com.catalogue.poc.home.api.HomeContent
 import com.catalogue.poc.home.api.HomeRepository
 import com.catalogue.poc.home.api.HomeSnapshot
 import com.catalogue.poc.network.CatalogueApi
+import com.catalogue.poc.network.CatalogueBaseUrl
 import com.catalogue.poc.network.toProduct
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 open class HomeRepositoryImpl @Inject constructor(
     private val api: CatalogueApi,
     private val store: FeaturedStore,
+    @CatalogueBaseUrl private val baseUrl: String,
 ) : HomeRepository {
     override fun featured(): Flow<HomeContent> = flow {
         emit(HomeContent.Loading)
         try {
-            val products = api.featured().products.map { it.toProduct() }
+            val products = api.featured().products.map { it.toProduct(baseUrl) }
             store.replace(products)
             val categories = runCatching { api.categories().categories }.getOrDefault(emptyList())
             emit(
@@ -25,7 +28,8 @@ open class HomeRepositoryImpl @Inject constructor(
                     HomeSnapshot(products = products, categories = categories, offline = false),
                 ),
             )
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+            if (error is CancellationException) throw error
             val saved = runCatching { store.read() }.getOrDefault(emptyList())
             if (saved.isNotEmpty()) {
                 emit(

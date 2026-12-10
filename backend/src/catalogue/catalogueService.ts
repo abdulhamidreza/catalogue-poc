@@ -42,3 +42,7 @@ export function searchProducts(all: Product[], query: string): Product[] {
 export function productById(all: Product[], id: number): Product | undefined {
   return all.find((product) => product.id === id);
 }
+
+export function forClient(product: Product): Product {
+  return { ...product, image: `/api/products/${product.id}/image` };
+}

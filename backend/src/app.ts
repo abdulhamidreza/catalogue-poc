@@ -5,6 +5,7 @@ import {
   categoriesOf,
   categoryView,
   featuredProducts,
+  forClient,
   productById,
   searchProducts,
 } from "./catalogue/catalogueService.js";
@@ -42,7 +43,7 @@ export function createApp(deps: AppDeps) {
       const all = await deps.products.listProducts();
       res.json({
         source: deps.products.name,
-        products: featuredProducts(all, deps.config.featuredProductIds),
+        products: featuredProducts(all, deps.config.featuredProductIds).map(forClient),
       });
     } catch (error) {
       next(error);
@@ -66,7 +67,12 @@ export function createApp(deps: AppDeps) {
         res.status(404).json({ error: "No products in that category." });
         return;
       }
-      res.json({ source: deps.products.name, category: req.params.category, ...view });
+      res.json({
+        source: deps.products.name,
+        category: req.params.category,
+        topRated: view.topRated.map(forClient),
+        additional: view.additional.map(forClient),
+      });
     } catch (error) {
       next(error);
     }
@@ -83,8 +89,31 @@ export function createApp(deps: AppDeps) {
       res.json({
         source: deps.products.name,
         query,
-        products: searchProducts(all, query),
+        products: searchProducts(all, query).map(forClient),
       });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  router.get("/products/:id/image", async (req, res, next) => {
+    try {
+      const id = Number(req.params.id);
+      const all = await deps.products.listProducts();
+      const product = productById(all, id);
+      if (!product || !product.image.startsWith("http")) {
+        res.status(404).json({ error: "Image not found." });
+        return;
+      }
+      const upstream = await fetch(product.image, { signal: AbortSignal.timeout(5_000) });
+      if (!upstream.ok) {
+        res.status(502).json({ error: "Image host did not respond." });
+        return;
+      }
+      const bytes = Buffer.from(await upstream.arrayBuffer());
+      res.setHeader("Content-Type", upstream.headers.get("content-type") ?? "image/jpeg");
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.send(bytes);
     } catch (error) {
       next(error);
     }
@@ -103,7 +132,7 @@ export function createApp(deps: AppDeps) {
         res.status(404).json({ error: "Product not found." });
         return;
       }
-      res.json({ source: deps.products.name, product });
+      res.json({ source: deps.products.name, product: forClient(product) });
     } catch (error) {
       next(error);
     }
@@ -139,8 +168,7 @@ export function createApp(deps: AppDeps) {
   app.use("/api", router);
 
   const onError: ErrorRequestHandler = (error, _req, res, _next) => {
-    const message = error instanceof Error ? error.message : "Unexpected error";
-    res.status(500).json({ error: message });
+    res.status(500).json({ error: "Something went wrong." });
   };
   app.use(onError);
 

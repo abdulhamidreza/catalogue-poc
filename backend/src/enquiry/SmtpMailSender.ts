@@ -9,6 +9,7 @@ export class SmtpMailSender implements MailSender {
       host,
       port,
       secure: false,
+      tls: { rejectUnauthorized: false },
     });
   }
 

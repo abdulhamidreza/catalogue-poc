@@ -23,7 +23,7 @@ class HomeRepositoryImplTest {
     @Test
     fun networkSuccessWritesTheStoreAndStaysOnline() = runTest {
         val store = MemoryFeaturedStore()
-        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = false), store)
+        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = false), store, BASE)
         val ready = repository.featured().toList().last() as HomeContent.Ready
         assertFalse(ready.snapshot.offline)
         assertEquals(listOf(11), ready.snapshot.products.map { it.id })
@@ -35,7 +35,7 @@ class HomeRepositoryImplTest {
     fun networkFailureShowsTheSavedFeaturedProducts() = runTest {
         val saved = sample(11)
         val store = MemoryFeaturedStore(mutableListOf(saved))
-        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = true), store)
+        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = true), store, BASE)
         val ready = repository.featured().toList().last() as HomeContent.Ready
         assertTrue(ready.snapshot.offline)
         assertEquals(listOf(saved), ready.snapshot.products)
@@ -44,7 +44,7 @@ class HomeRepositoryImplTest {
 
     @Test
     fun networkFailureWithAnEmptyStoreIsAnError() = runTest {
-        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = true), MemoryFeaturedStore())
+        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = true), MemoryFeaturedStore(), BASE)
         val last = repository.featured().toList().last()
         assertTrue(last is HomeContent.Failed)
     }
@@ -76,7 +76,9 @@ private class FakeCatalogueApi(private val failFeatured: Boolean) : CatalogueApi
     override suspend fun enquire(body: EnquiryBodyDto) = EnquiryAcceptedDto("sent")
 }
 
-private fun sample(id: Int) = Product(id, "SSD", 109.0, "Fast", "electronics", "https://example.test/ssd.jpg", 4.8, 3)
+private const val BASE = "http://10.0.2.2:3000"
+
+private fun sample(id: Int) = Product(id, "SSD", 109.0, "Fast", "electronics", "$BASE/api/products/$id/image", 4.8, 3)
 
 private fun dto(product: Product) = ProductDto(
     id = product.id,
@@ -84,6 +86,6 @@ private fun dto(product: Product) = ProductDto(
     price = product.price,
     description = product.description,
     category = product.category,
-    image = product.imageUrl,
+    image = "/api/products/${product.id}/image",
     rating = RatingDto(product.rating, product.ratingCount),
 )

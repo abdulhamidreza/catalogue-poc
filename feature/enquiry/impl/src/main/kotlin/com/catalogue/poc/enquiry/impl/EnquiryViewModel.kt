@@ -40,14 +40,15 @@ class EnquiryViewModel @Inject constructor(
     fun onMessage(value: String) { message = value }
 
     fun submit() {
+        if (submitting || thankYou != null) return
         val validation = validateEnquiry(name, email, message)
         if (validation != null) {
             error = validation
             return
         }
+        submitting = true
+        error = null
         viewModelScope.launch {
-            submitting = true
-            error = null
             try {
                 repository.submit(productId, name, email, message)
                 thankYou = THANK_YOU

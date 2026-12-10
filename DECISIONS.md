@@ -13,7 +13,7 @@ The acceptance criteria leave gaps on purpose. These are the calls made so the b
 - **Rate limit protects the router without blocking a demo.** Default is 60 requests per minute per IP, and 10 per minute on `POST /api/enquiries`. Both values come from the environment.
 - **Emulator base URL is configuration.** Default `http://10.0.2.2:3000` is in `local.properties.example`, not a secret, and is not the only place the host can be set. The debug app allows cleartext HTTP so the emulator can reach that local API. A deployed API would be HTTPS and this flag would come off.
 - **Look and feel is our own Material 3 palette.** Red, white, black, and yellow follow a familiar Australian retail site. No logo, wordmark, or copied imagery.
-- **Featured images ignore HTTP cache headers.** Coil's disk cache is enabled, and `respectCacheHeaders` is off, because the public image host often sends headers that would leave the tiles blank offline. Only the five featured products are kept in Room.
+- **Featured images ignore HTTP cache headers.** Coil's disk cache is enabled, and `respectCacheHeaders` is off, because image responses are cached for a day by our own API. The app loads `/api/products/:id/image`. The API fetches the upstream file. Only the five featured products are kept in Room.
 
 ## Dropped or simplified, and why
 

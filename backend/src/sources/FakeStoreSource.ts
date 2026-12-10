@@ -10,7 +10,9 @@ export class FakeStoreSource implements ProductSource {
   ) {}
 
   async listProducts(): Promise<Product[]> {
-    const response = await this.fetchImpl(`${this.baseUrl.replace(/\/$/, "")}/products`);
+    const response = await this.fetchImpl(`${this.baseUrl.replace(/\/$/, "")}/products`, {
+      signal: AbortSignal.timeout(5_000),
+    });
     if (!response.ok) {
       throw new Error(`Fake Store responded ${response.status}`);
     }

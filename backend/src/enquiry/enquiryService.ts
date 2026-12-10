@@ -31,7 +31,7 @@ export async function submitEnquiry(
   await mail.send({
     to: salesInbox,
     from: fromAddress,
-    subject: `Enquiry: ${product.title}`,
+    subject: `Enquiry: ${product.title.replace(/[\r\n]/g, " ")}`,
     text: [
       `Product: ${product.title} (#${product.id})`,
       `From: ${parsed.data.name} <${parsed.data.email}>`,
