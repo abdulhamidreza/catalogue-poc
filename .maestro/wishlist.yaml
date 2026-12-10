@@ -1,0 +1,32 @@
+appId: com.catalogue.poc
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Featured"
+    timeout: 20000
+- tapOn:
+    id: "tab_saved"
+- assertVisible: "Your wish list is empty"
+- tapOn:
+    id: "tab_home"
+- extendedWaitUntil:
+    visible: "Silicon Power 256GB SSD.*"
+    timeout: 20000
+- tapOn: "Silicon Power 256GB SSD.*"
+- extendedWaitUntil:
+    visible:
+      id: "wishlist_button"
+    timeout: 20000
+- assertVisible: "Save"
+- tapOn:
+    id: "wishlist_button"
+- assertVisible: "Saved"
+- tapOn: "Back"
+- tapOn:
+    id: "tab_saved"
+- assertVisible: "Silicon Power 256GB SSD.*"
+- takeScreenshot: shot_wishlist
+- tapOn:
+    id: "wishlist_remove_.*"
+- assertVisible: "Your wish list is empty"

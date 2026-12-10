@@ -6,11 +6,20 @@ appId: com.catalogue.poc
     timeout: 20000
 - tapOn:
     id: "search_open"
+- assertVisible: "Find a product"
 - tapOn:
     id: "search_field"
 - inputText: "backpack"
 - tapOn:
     id: "search_button"
 - extendedWaitUntil:
-    visible: "Fjallraven Foldsack Backpack"
+    visible: "Fjallraven.*Backpack.*"
+    timeout: 20000
+- tapOn:
+    id: "search_field"
+- eraseText: 20
+- inputText: "zzzz"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "No results for \"zzzz\""
     timeout: 20000

@@ -2,14 +2,18 @@ appId: com.catalogue.poc
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: "Silicon Power 256GB SSD"
+    visible: "Silicon Power 256GB SSD.*"
     timeout: 20000
-- tapOn: "Silicon Power 256GB SSD"
+- tapOn: "Silicon Power 256GB SSD.*"
 - extendedWaitUntil:
     visible: "Enquire"
     timeout: 20000
 - tapOn:
     id: "enquire_button"
+- assertVisible: "Silicon Power 256GB SSD.*"
+- tapOn:
+    id: "enquiry_submit"
+- assertVisible: "Enter your name."
 - tapOn:
     id: "enquiry_name"
 - inputText: "Amina Shah"
@@ -19,9 +23,15 @@ appId: com.catalogue.poc
 - tapOn:
     id: "enquiry_message"
 - inputText: "Is this drive in stock?"
-- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "enquiry_submit"
+    direction: DOWN
 - tapOn:
     id: "enquiry_submit"
 - extendedWaitUntil:
     visible: "Thank you"
     timeout: 20000
+- tapOn:
+    id: "enquiry_continue"
+- assertVisible: "Featured"

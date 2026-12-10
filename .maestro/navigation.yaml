@@ -1,0 +1,21 @@
+appId: com.catalogue.poc
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Featured"
+    timeout: 20000
+- tapOn:
+    id: "tab_stores"
+- assertVisible: "Coming soon"
+- assertVisible: "Find a store near you.*"
+- tapOn:
+    id: "tab_account"
+- assertVisible: "Sign in to see your orders.*"
+- tapOn: "Browse featured products"
+- assertVisible: "Featured"
+- tapOn:
+    id: "tab_search"
+- assertVisible: "Find a product"
+- tapOn:
+    id: "tab_home"
+- assertVisible: "Featured"
