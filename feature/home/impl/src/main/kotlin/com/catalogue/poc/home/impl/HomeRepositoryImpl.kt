@@ -18,7 +18,12 @@ open class HomeRepositoryImpl @Inject constructor(
     @CatalogueBaseUrl private val baseUrl: String,
 ) : HomeRepository {
     override fun featured(): Flow<HomeContent> = flow {
-        emit(HomeContent.Loading)
+        val cached = runCatching { store.read() }.getOrDefault(emptyList())
+        if (cached.isNotEmpty()) {
+            emit(HomeContent.Ready(HomeSnapshot(products = cached, categories = emptyList(), offline = true)))
+        } else {
+            emit(HomeContent.Loading)
+        }
         try {
             val products = api.featured().products.map { it.toProduct(baseUrl) }
             store.replace(products)

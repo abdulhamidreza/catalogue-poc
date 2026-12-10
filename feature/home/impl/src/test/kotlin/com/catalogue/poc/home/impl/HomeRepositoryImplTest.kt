@@ -32,6 +32,19 @@ class HomeRepositoryImplTest {
     }
 
     @Test
+    fun cachedHomeShowsBeforeTheNetworkReturns() = runTest {
+        val saved = sample(11)
+        val store = MemoryFeaturedStore(mutableListOf(saved))
+        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = false), store, BASE)
+        val values = repository.featured().toList()
+        val first = values.first() as HomeContent.Ready
+        assertTrue(first.snapshot.offline)
+        assertEquals(listOf(saved), first.snapshot.products)
+        val last = values.last() as HomeContent.Ready
+        assertFalse(last.snapshot.offline)
+    }
+
+    @Test
     fun networkFailureShowsTheSavedFeaturedProducts() = runTest {
         val saved = sample(11)
         val store = MemoryFeaturedStore(mutableListOf(saved))

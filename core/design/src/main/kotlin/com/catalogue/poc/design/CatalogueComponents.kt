@@ -1,19 +1,32 @@
 package com.catalogue.poc.design
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -48,12 +61,44 @@ fun OfflineBanner(modifier: Modifier = Modifier) {
 @Composable
 fun LoadingPane(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        CircularProgressIndicator(color = CatalogueRed)
+        repeat(2) {
+            ShimmerCard()
+        }
     }
+}
+
+@Composable
+private fun ShimmerCard() {
+    val brush = shimmerBrush()
+    Surface(color = CatalogueCard, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(modifier = Modifier.fillMaxWidth().aspectRatio(1f).background(brush))
+            Box(modifier = Modifier.fillMaxWidth(0.72f).height(16.dp).background(brush))
+            Box(modifier = Modifier.fillMaxWidth(0.28f).height(16.dp).background(brush))
+        }
+    }
+}
+
+@Composable
+private fun shimmerBrush(): Brush {
+    val transition = rememberInfiniteTransition(label = "shimmer")
+    val shift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 900f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1100, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "shimmer-shift",
+    )
+    return Brush.linearGradient(
+        colors = listOf(CatalogueMist, CatalogueCard, CatalogueMist),
+        start = Offset(shift, 0f),
+        end = Offset(shift + 280f, 0f),
+    )
 }
 
 @Composable
@@ -75,14 +120,19 @@ fun ProductTile(product: Product, onClick: () -> Unit, modifier: Modifier = Modi
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        color = CatalogueMist,
+        color = CatalogueCard,
         shape = MaterialTheme.shapes.medium,
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             AsyncImage(
                 model = product.imageUrl,
                 contentDescription = product.title,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .background(CatalogueMist)
+                    .padding(bottom = 8.dp),
             )
             Text(text = product.title, fontWeight = FontWeight.SemiBold, maxLines = 2)
             Text(
