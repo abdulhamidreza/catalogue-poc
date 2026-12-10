@@ -11,7 +11,7 @@ The acceptance criteria leave gaps on purpose. These are the calls made so the b
 - **The sales inbox is Mailpit over SMTP.** A reviewer must not create an account. `MailSender` is the only mail port. A later SES adapter would implement the same interface and read credentials from the environment. No CDK stack is deployed. The API container is the AWS-compatible unit (ECS, App Runner, or Fargate could run the same image). That deployment is not part of this proof of concept.
 - **Fake Store can fail during review.** `ProductSource` tries the live API, then a committed JSON snapshot. The JSON body includes `source: "live"` or `source: "fixture"`. The Android app still talks only to this API.
 - **Rate limit protects the router without blocking a demo.** Default is 60 requests per minute per IP, and 10 per minute on `POST /api/enquiries`. Both values come from the environment.
-- **Emulator base URL is configuration.** Default `http://10.0.2.2:3000` is in `local.properties.example`, not a secret, and is not the only place the host can be set.
+- **Emulator base URL is configuration.** Default `http://10.0.2.2:3000` is in `local.properties.example`, not a secret, and is not the only place the host can be set. The debug app allows cleartext HTTP so the emulator can reach that local API. A deployed API would be HTTPS and this flag would come off.
 - **Look and feel is our own Material 3 palette.** Red, white, black, and yellow follow a familiar Australian retail site. No logo, wordmark, or copied imagery.
 
 ## Dropped or simplified, and why
