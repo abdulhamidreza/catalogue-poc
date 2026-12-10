@@ -21,3 +21,7 @@ Recorded after the offline branch compiled and the automated tests passed on thi
 | 15 CI APK workflow | Pass as a file | `.github/workflows/ci.yml` uploads `catalogue-debug-apk`. The link appears when the pull request workflow runs |
 
 `./gradlew :app:assembleDebug` succeeded. Backend `npm test` was 10 passing tests.
+
+## Refinement pass
+
+Re-run after the refinement pass. `./gradlew test assembleDebug` passed. Backend `npm test` was 17 passing tests. Row 13 now holds only after a failed refresh (`HomeRepositoryImplTest.theBannerOnlyAppearsAfterTheNetworkFails`). Row 14 was executed: 7 of 7 Maestro flows passed on a Pixel 6 Pro emulator and on a Pixel Tablet emulator, including `navigation.yaml` and `wishlist.yaml`. Row 15 gained `.github/workflows/cd.yml`, which publishes the APK as a GitHub Release.

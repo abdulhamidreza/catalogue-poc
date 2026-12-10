@@ -53,6 +53,21 @@ Morning plus evening is about **2 hours** of elapsed sessions. The build itself,
 
 An earlier note in [AI_USAGE.md](../AI_USAGE.md) said planning was 45 minutes and building about 2 hours. That was a guess typed during the build. The table above replaces it.
 
+## Refinement pass
+
+After the submission was up, a second evening pass ran from 11:25 PM to about 1:00 AM, roughly 1 hour 35 minutes. It is outside the 2–3 hour box and is recorded here so the total is honest: about 3 hours 35 minutes overall.
+
+| Request | What changed |
+| --- | --- |
+| UI and UX review against the brief | Offline banner only after a failed refresh, branded top bars with Back, one home grid with category chips, product and enquiry layouts, search states, strings and accessibility |
+| Company name and colours | "Officeworks Catalogue", navy, red, and green from the Play Store listing, no logo files |
+| Images not loading | API caches the product list and images, longer timeout, own rate limit, placeholder image, Coil disk cache with HTTP cache headers |
+| Shimmer, "Coming soon", empty screens | Product shimmer matches the real layout. Placeholder tabs and empty states are centred |
+| Wish list | Save next to Enquire, stored in Room, Saved tab |
+| CD | `cd.yml` publishes the debug APK as a GitHub Release |
+| Tablet | Navigation rail, two-pane product, width-capped forms, adaptive grids. Maestro passes 7 of 7 flows on a phone and on a Pixel Tablet emulator |
+| Demo | Phone and tablet GIFs in the README |
+
 ## Models and agents
 
 | Role | Model | What it actually did |
@@ -62,6 +77,7 @@ An earlier note in [AI_USAGE.md](../AI_USAGE.md) said planning was 45 minutes an
 | Correctness review | Grok 4.6 (`cursor-grok-4.6-high`) | Read-only pass on the tip |
 | Security and mail review | Grok 4.6 (`cursor-grok-4.6-high`) | Second read-only pass |
 | Orchestrator verdict | Grok 4.7, same parent session | Applied the comments that would break a local run. A third agent was not launched |
+| Refinement pass | Claude Opus 5.5 | UI review, fixes, wish list, tablet layouts, CD, emulator checks, demo recordings |
 | Composer 2.5 | Not used | Pull requests were opened with `gh` from the Grok 4.7 session, and tests were run with `npm` and Gradle from that same session. The plan to spend Composer on those steps was not followed |
 
 ## Tokens
@@ -79,5 +95,6 @@ The brief asks for one pull request into `main`, left open. That is pull request
 | 3 | `backend/catalogue-api` | `android/catalogue-app` | https://github.com/abdulhamidreza/catalogue-poc/pull/3 |
 | 4 | `android/catalogue-app` | `android/home-offline` | https://github.com/abdulhamidreza/catalogue-poc/pull/4 |
 | 5 | `main` | `android/home-offline` | https://github.com/abdulhamidreza/catalogue-poc/pull/5 |
+| 6 | `android/home-offline` | `android/ui-refine` | The refinement pass |
 
-Pull request 5 is the submission. CI on that pull request passed, including the debug APK artifact.
+Pull request 5 is the submission. CI on that pull request passed, including the debug APK artifact. Pull request 6 holds the refinement pass on top of it. Merging 6 into `android/home-offline` brings it into pull request 5.

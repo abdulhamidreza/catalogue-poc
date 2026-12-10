@@ -14,7 +14,8 @@ Instruction files committed with the repo: [AGENTS.md](AGENTS.md) and [.cursor/s
 2. Home offline is only the five featured products in Room, with the banner "offline, showing saved data". Category, search, and product stay online-only. The enquiry form stays online-only.
 3. Multi-module Android with an `api` contract and an `impl` module, Hilt, Compose previews, and a rate limit on the API router.
 4. Stack the work on branches, and still leave one pull request into `main` open because that is what the brief grades.
-5. Sample a red, white, black, and yellow retail palette. Do not copy logos.
+5. Sample a red, white, black, and yellow retail palette. Do not copy logos. Replaced in the refinement pass by the Officeworks name and its navy, red, and green, still without logo files.
+6. Refinement pass: review the UI against the brief, then fix the offline banner, image loading, navigation, product and enquiry layouts, add a local wish list, tablet layouts, and a CD release for the APK.
 
 ## Mistakes caught
 
@@ -23,6 +24,11 @@ Instruction files committed with the repo: [AGENTS.md](AGENTS.md) and [.cursor/s
 - The app could not see route constants because the impl modules depended on their api modules with `implementation`. They now export them with `api`.
 - Compose's `testTagsAsResourceId` is experimental. The activity opts in so Maestro can tap stable ids.
 - An offline Gradle run could not resolve the Android plugin. The real build used the network and succeeded.
+- The offline banner showed on every launch, because cached data was labelled offline before the network answered. Cached and offline are now separate states.
+- Most images showed as broken. Fake Store's image host takes 7 to 30 seconds, the API gave up after 5, and image requests used up the page rate limit. The API now caches the product list and images, waits longer, and gives images their own limit.
+- Category chips disappeared on home because the grid kept the first product in view when headers were inserted above it.
+- A Maestro step that hid the keyboard pressed Back and left the enquiry screen. It now scrolls to the submit button instead.
+- On a fresh tablet emulator, Gboard's stylus prompt covered the search field and failed a flow. That was the emulator, not the app.
 
 ## Time
 

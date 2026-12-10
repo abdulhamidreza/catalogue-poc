@@ -2,6 +2,14 @@
 
 A small product catalogue: Android app plus a Node API. Customers browse featured products, open a category, search, read a product, and send an enquiry. The sales inbox is a local Mailpit mailbox. No paid accounts.
 
+## Demo
+
+Home, a category, search, a product saved to the wish list, an enquiry sent, and the Saved tab. Recorded on emulators against the local API with [docs/media/demo.yaml](docs/media/demo.yaml).
+
+| Phone | Tablet |
+| --- | --- |
+| <img src="docs/media/demo-phone.gif" alt="Phone demo" width="260"> | <img src="docs/media/demo-tablet.gif" alt="Tablet demo" width="560"> |
+
 ## Why this stack
 
 The brief allows one client and one backend. This submission uses **Android (Kotlin, Jetpack Compose)** and **Node.js (TypeScript)**.
@@ -34,6 +42,8 @@ Leave that terminal open.
 2. Start a device emulator (not a physical phone, unless you change the base URL).
 3. Run the `app` configuration.
 
+To skip the build, download the latest debug APK from [Releases](https://github.com/abdulhamidreza/catalogue-poc/releases) and drag it onto a running emulator. The `apk-latest` release follows `main`. Each `android/*` branch has its own pre-release.
+
 The emulator reaches the API at `http://10.0.2.2:3000`, which is the host machine's localhost. Override it in `local.properties` (see `local.properties.example`) with `catalogue.baseUrl=...` if you need a different host. Do not commit `local.properties`.
 
 ## Try the acceptance path
@@ -46,6 +56,14 @@ The emulator reaches the API at `http://10.0.2.2:3000`, which is the host machin
 
 Turn the emulator's network off after home has loaded once. Home still shows the five saved products with an "offline, showing saved data" banner, including their images. Category, search, and product show an error with retry.
 
+Beyond the criteria:
+
+- **Save** on a product adds it to the wish list in the **Saved** tab. The list is stored on the device.
+- **Stores** and **Account** are placeholder tabs that say "Coming soon".
+- On a tablet or a wide window, a navigation rail replaces the bottom bar and product detail uses two panes.
+
+Fake Store's image host is slow. The first time an image is requested it can take up to 20 seconds, and a grey "Image unavailable" placeholder shows if it times out. Leave the screen and come back, and it loads from the API's cache.
+
 ## Test
 
 ```bash
@@ -55,7 +73,7 @@ cd backend && npm ci && npm test
 Android unit tests, from the repo root (or Android Studio):
 
 ```bash
-./gradlew :feature:home:impl:testDebugUnitTest :feature:catalog:impl:testDebugUnitTest :feature:product:impl:testDebugUnitTest :feature:enquiry:impl:testDebugUnitTest :core:database:testDebugUnitTest
+./gradlew test
 ```
 
 Maestro UI flows (emulator running, app installed, backend up):
@@ -64,7 +82,7 @@ Maestro UI flows (emulator running, app installed, backend up):
 maestro test .maestro
 ```
 
-GitHub Actions runs the backend tests, the Android unit tests, and uploads a debug APK on the open pull request.
+GitHub Actions has two workflows. **CI** runs the backend tests and the Android unit tests, and attaches a debug APK to the run. **CD** builds the same APK and publishes it as a GitHub Release with a stable download link, shown in the run summary.
 
 ## Docs
 

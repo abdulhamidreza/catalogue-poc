@@ -27,7 +27,7 @@ Re-run after a change. Record pass or fail in [benchmark-results.md](benchmark-r
 
 ```bash
 cd backend && npm test
-./gradlew :feature:home:impl:testDebugUnitTest :feature:catalog:impl:testDebugUnitTest :feature:product:impl:testDebugUnitTest :feature:enquiry:impl:testDebugUnitTest :core:database:testDebugUnitTest :app:testDebugUnitTest
+./gradlew test
 ```
 
 Rows 14 and 15 are file checks. Maestro execution is manual on an emulator and is recorded separately.

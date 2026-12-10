@@ -10,15 +10,19 @@ Critical path first. UI flows are local. CI does not boot an emulator.
 - Search matches title and description, ignores case, and rejects an empty term.
 - Enquiry rejects invalid bodies and, when valid, calls `MailSender` once with the sales inbox and the product title.
 - When the live source throws, the fixture source is used and `source` is `fixture`.
-- The third request in a window of two is HTTP 429.
+- The third request in a window of two is HTTP 429. Image requests use their own limit.
+- A live product list is reused, shared between concurrent callers, and refreshed in the background.
+- The image cache shares one upstream request, sends a browser-like User-Agent, and backs off after a failure. A failed image returns the placeholder with `no-store`.
 
 ## Android unit (JVM, CI)
 
 - Home repository emits network data and writes it through the featured store.
-- Home repository emits the stored five and an offline flag when the network throws and the store is not empty.
+- Home repository emits the stored five as refreshing first, and the offline flag only after the network throws.
 - Home repository emits an error when the network throws and the store is empty.
-- Category and product view models expose error and recover when retry succeeds.
-- Enquiry validation rejects blank name, bad email, and blank message, and does not call the API.
+- Home view model refetches on later resumes and keeps categories and the banner on screen while it refreshes.
+- Category and product view models expose error and recover when retry succeeds. Blank searches are ignored.
+- Enquiry validation reports every invalid field at once, and does not call the API.
+- Product Save toggles the wish list. The wish list repository saves, lists, and removes.
 
 ## Room
 
@@ -26,7 +30,7 @@ A unit test maps a product through the entity and back. The offline policy is te
 
 ## Maestro (local)
 
-`.maestro/` covers home, category, search, product, and a successful enquiry. Preconditions: emulator, debug app installed, `docker compose up`.
+`.maestro/` covers home, category, search (including no results), product, enquiry with validation errors and success, tab navigation, and saving and removing a wish list item. Preconditions: emulator, debug app installed, `docker compose up`. Run it on a phone and on a tablet emulator.
 
 ## Benchmark
 

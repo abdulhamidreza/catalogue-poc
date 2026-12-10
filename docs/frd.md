@@ -18,7 +18,7 @@ A text field and a Search button. Results use the same tile as category. No requ
 
 ## FR-4 Product
 
-The product screen shows image, title, price, rating, category, and description, plus an Enquire action.
+The product screen shows image, title, price, rating, category, and description, plus Save and Enquire actions.
 
 ## FR-5 Enquiry
 
@@ -30,11 +30,19 @@ After featured products have been stored, a later failure to reach the API still
 
 ## FR-7 Images
 
-Featured tile images remain visible offline because Coil disk cache is enabled.
+Featured tile images remain visible offline because Coil disk cache is enabled. An image the API cannot fetch shows a placeholder, and the app asks again next time.
 
 ## FR-8 Operability
 
 `docker compose up --build` starts the API and Mailpit. `GET /health` does not require a product call. The API rate-limits the router using environment values.
+
+## FR-9 Wish list
+
+Save on the product screen adds the product to a local wish list. The Saved tab lists saved products, opens them, and removes them. No network is used.
+
+## FR-10 Phone and tablet
+
+All screens adapt to the window width. Wide windows get a navigation rail, a two-pane product screen, and width-capped forms.
 
 ## Out of scope
 

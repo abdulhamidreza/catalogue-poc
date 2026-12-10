@@ -22,8 +22,11 @@ description: >-
 - A category response has `topRated` (at most three, highest rating first) and `additional` (the rest).
 - Search runs on the button press and matches title or description, case-insensitive.
 - A valid enquiry emails the sales inbox once and the UI shows `Thank you`.
-- Home may show Room data with the banner `offline, showing saved data`. Category, search, product, and enquiry stay online-only and show an error with retry.
+- Home shows Room data first, and shows the banner `offline, showing saved data` only when the refresh fails. Category, search, product, and enquiry stay online-only and show an error with retry.
+- The wish list is Room only and never calls the network.
 - Coil disk cache is on so featured images survive offline.
+- Screens adapt to phone and tablet widths with `isWideLayout()`, `readableWidth()`, and `ProductGridCells`.
+- Colours come from `:core:design` tokens. No logo files.
 
 ## Assessment files
 
