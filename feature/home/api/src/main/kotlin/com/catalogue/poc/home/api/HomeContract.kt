@@ -11,6 +11,7 @@ data class HomeSnapshot(
     val products: List<Product>,
     val categories: List<String>,
     val offline: Boolean,
+    val refreshing: Boolean = false,
 )
 
 sealed interface HomeContent {

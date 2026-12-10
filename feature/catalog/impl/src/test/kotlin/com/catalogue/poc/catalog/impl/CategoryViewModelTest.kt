@@ -17,6 +17,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -44,6 +45,25 @@ class CategoryViewModelTest {
         val ready = values.last() as ListContent.Ready
         assertEquals("Top rated", ready.sections.first().title)
     }
+
+    @Test
+    fun blankSearchIsIgnoredAndTermsAreTrimmed() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val repository = FakeCatalogRepository()
+        val viewModel = SearchViewModel(repository)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
+        viewModel.onQueryChange("   ")
+        viewModel.search()
+        advanceUntilIdle()
+        assertNull(viewModel.submitted)
+        assertTrue(repository.searches.isEmpty())
+
+        viewModel.onQueryChange("  backpack ")
+        viewModel.search()
+        advanceUntilIdle()
+        assertEquals("backpack", viewModel.submitted)
+        assertEquals(listOf("backpack"), repository.searches)
+    }
 }
 
 private class FakeCatalogRepository : CatalogRepository {
@@ -58,7 +78,10 @@ private class FakeCatalogRepository : CatalogRepository {
         }
     }
 
+    val searches = mutableListOf<String>()
+
     override fun search(query: String): Flow<ListContent> = flow {
-        emit(ListContent.Failed("unused"))
+        searches += query
+        emit(ListContent.Ready(listOf(ProductSection("Results", emptyList()))))
     }
 }

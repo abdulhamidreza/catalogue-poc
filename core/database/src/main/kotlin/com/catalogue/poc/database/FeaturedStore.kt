@@ -72,9 +72,11 @@ abstract class FeaturedDao {
     }
 }
 
-@Database(entities = [FeaturedEntity::class], version = 1, exportSchema = false)
+@Database(entities = [FeaturedEntity::class, WishlistEntity::class], version = 2, exportSchema = false)
 abstract class CatalogueDatabase : RoomDatabase() {
     abstract fun featuredDao(): FeaturedDao
+
+    abstract fun wishlistDao(): WishlistDao
 }
 
 class RoomFeaturedStore(private val dao: FeaturedDao) : FeaturedStore {

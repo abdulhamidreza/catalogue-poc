@@ -20,7 +20,11 @@ open class HomeRepositoryImpl @Inject constructor(
     override fun featured(): Flow<HomeContent> = flow {
         val cached = runCatching { store.read() }.getOrDefault(emptyList())
         if (cached.isNotEmpty()) {
-            emit(HomeContent.Ready(HomeSnapshot(products = cached, categories = emptyList(), offline = true)))
+            emit(
+                HomeContent.Ready(
+                    HomeSnapshot(products = cached, categories = emptyList(), offline = false, refreshing = true),
+                ),
+            )
         } else {
             emit(HomeContent.Loading)
         }

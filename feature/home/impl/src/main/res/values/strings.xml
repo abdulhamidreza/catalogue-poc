@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_shop_by_category">Shop by category</string>
+    <string name="home_featured">Featured</string>
+    <string name="home_refreshing">Updating featured products</string>
+</resources>

@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Catalogue</string>
+    <string name="app_name">Officeworks Catalogue</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_stores">Stores</string>
+    <string name="tab_account">Account</string>
+    <string name="stores_title">Stores</string>
+    <string name="stores_body">Find a store near you, check opening hours and click and collect. This is not part of the proof of concept yet.</string>
+    <string name="account_title">Account</string>
+    <string name="account_body">Sign in to see your orders and business account. This is not part of the proof of concept yet.</string>
+    <string name="placeholder_heading">Coming soon</string>
+    <string name="placeholder_action">Browse featured products</string>
 </resources>

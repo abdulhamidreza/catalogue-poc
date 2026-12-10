@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="product_details">Product details</string>
+    <string name="product_description">Description</string>
+    <string name="product_enquire">Enquire</string>
+    <string name="product_save">Save</string>
+    <string name="product_saved">Saved</string>
+    <string name="product_save_description">Save to wish list</string>
+    <string name="product_saved_description">Saved to wish list. Tap to remove.</string>
+</resources>

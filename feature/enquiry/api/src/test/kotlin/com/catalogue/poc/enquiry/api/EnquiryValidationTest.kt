@@ -21,6 +21,19 @@ class EnquiryValidationTest {
     }
 
     @Test
+    fun reportsEveryInvalidFieldAtOnce() {
+        assertEquals(
+            setOf(EnquiryField.Name, EnquiryField.Email, EnquiryField.Message),
+            enquiryErrors("", "nope", "").keys,
+        )
+    }
+
+    @Test
+    fun encodesTheProductTitleInTheRoute() {
+        assertEquals("enquiry/3?title=Mens%20Cotton%20Jacket", EnquiryRoute.of(3, "Mens Cotton Jacket"))
+    }
+
+    @Test
     fun acceptsACompleteForm() {
         assertNull(validateEnquiry("Ada Lovelace", "ada@example.com", "Is this in stock?"))
     }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_retry">Retry</string>
+    <string name="design_retrying">Checking…</string>
+    <string name="design_back">Back</string>
+    <string name="design_loading">Loading</string>
+    <string name="design_image_unavailable">Image unavailable</string>
+    <string name="design_search_hint">Search products</string>
+    <string name="design_search_open">Search products</string>
+    <string name="design_clear_search">Clear search</string>
+    <string name="design_rating">%1$.1f · %2$d ratings</string>
+    <string name="design_rating_description">Rated %1$.1f out of 5 from %2$d ratings</string>
+</resources>

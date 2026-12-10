@@ -6,9 +6,10 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.catalogue.poc.enquiry.api.EnquiryField
 import com.catalogue.poc.enquiry.api.EnquiryRepository
 import com.catalogue.poc.enquiry.api.THANK_YOU
-import com.catalogue.poc.enquiry.api.validateEnquiry
+import com.catalogue.poc.enquiry.api.enquiryErrors
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -22,11 +23,15 @@ class EnquiryViewModel @Inject constructor(
         ?: savedState.get<String>("productId")?.toIntOrNull()
         ?: -1
 
+    val productTitle: String = savedState.get<String>("title").orEmpty()
+
     var name by mutableStateOf("")
         private set
     var email by mutableStateOf("")
         private set
     var message by mutableStateOf("")
+        private set
+    var fieldErrors by mutableStateOf<Map<EnquiryField, String>>(emptyMap())
         private set
     var error by mutableStateOf<String?>(null)
         private set
@@ -35,17 +40,26 @@ class EnquiryViewModel @Inject constructor(
     var thankYou by mutableStateOf<String?>(null)
         private set
 
-    fun onName(value: String) { name = value }
-    fun onEmail(value: String) { email = value }
-    fun onMessage(value: String) { message = value }
+    fun onName(value: String) {
+        name = value
+        fieldErrors = fieldErrors - EnquiryField.Name
+    }
+
+    fun onEmail(value: String) {
+        email = value
+        fieldErrors = fieldErrors - EnquiryField.Email
+    }
+
+    fun onMessage(value: String) {
+        message = value
+        fieldErrors = fieldErrors - EnquiryField.Message
+    }
 
     fun submit() {
         if (submitting || thankYou != null) return
-        val validation = validateEnquiry(name, email, message)
-        if (validation != null) {
-            error = validation
-            return
-        }
+        val errors = enquiryErrors(name, email, message)
+        fieldErrors = errors
+        if (errors.isNotEmpty()) return
         submitting = true
         error = null
         viewModelScope.launch {

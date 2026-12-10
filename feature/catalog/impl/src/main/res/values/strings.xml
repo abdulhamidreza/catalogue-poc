@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_search_title">Search</string>
+    <string name="catalog_search_button">Search</string>
+    <string name="catalog_search_idle_title">Find a product</string>
+    <string name="catalog_search_idle_body">Search by product name, for example backpack or SSD.</string>
+    <string name="catalog_no_results_title">No results for \"%1$s\"</string>
+    <string name="catalog_no_results_body">Check the spelling or try a shorter word.</string>
+    <string name="catalog_section_empty">Nothing in this section yet.</string>
+</resources>

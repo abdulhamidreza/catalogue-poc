@@ -30,4 +30,6 @@ include(
     ":feature:product:impl",
     ":feature:enquiry:api",
     ":feature:enquiry:impl",
+    ":feature:wishlist:api",
+    ":feature:wishlist:impl",
 )

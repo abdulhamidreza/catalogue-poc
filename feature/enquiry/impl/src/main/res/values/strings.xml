@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="enquiry_title">Enquire</string>
+    <string name="enquiry_about">Your question about</string>
+    <string name="enquiry_intro">Our sales team will reply by email.</string>
+    <string name="enquiry_name">Name</string>
+    <string name="enquiry_email">Email</string>
+    <string name="enquiry_message">Message</string>
+    <string name="enquiry_submit">Send enquiry</string>
+    <string name="enquiry_sending">Sending…</string>
+    <string name="enquiry_sent_body">We have sent your question to our sales team. They will reply to %1$s.</string>
+    <string name="enquiry_continue">Continue shopping</string>
+    <string name="enquiry_back_to_product">Back to product</string>
+</resources>

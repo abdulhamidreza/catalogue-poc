@@ -38,10 +38,20 @@ class HomeRepositoryImplTest {
         val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = false), store, BASE)
         val values = repository.featured().toList()
         val first = values.first() as HomeContent.Ready
-        assertTrue(first.snapshot.offline)
+        assertFalse(first.snapshot.offline)
+        assertTrue(first.snapshot.refreshing)
         assertEquals(listOf(saved), first.snapshot.products)
         val last = values.last() as HomeContent.Ready
         assertFalse(last.snapshot.offline)
+        assertFalse(last.snapshot.refreshing)
+    }
+
+    @Test
+    fun theBannerOnlyAppearsAfterTheNetworkFails() = runTest {
+        val store = MemoryFeaturedStore(mutableListOf(sample(11)))
+        val repository = HomeRepositoryImpl(FakeCatalogueApi(failFeatured = true), store, BASE)
+        val offline = repository.featured().toList().map { (it as HomeContent.Ready).snapshot.offline }
+        assertEquals(listOf(false, true), offline)
     }
 
     @Test

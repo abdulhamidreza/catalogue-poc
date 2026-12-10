@@ -44,6 +44,8 @@ class SearchViewModel @Inject constructor(
 ) : ViewModel() {
     var query by mutableStateOf("")
         private set
+    var submitted by mutableStateOf<String?>(null)
+        private set
 
     private val submit = MutableSharedFlow<String>(extraBufferCapacity = 1)
 
@@ -60,10 +62,13 @@ class SearchViewModel @Inject constructor(
     }
 
     fun search() {
-        submit.tryEmit(query)
+        val term = query.trim()
+        if (term.isEmpty()) return
+        submitted = term
+        submit.tryEmit(term)
     }
 
     fun retry() {
-        submit.tryEmit(query)
+        submitted?.let { submit.tryEmit(it) }
     }
 }

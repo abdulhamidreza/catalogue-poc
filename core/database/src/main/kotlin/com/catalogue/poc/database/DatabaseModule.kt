@@ -15,10 +15,17 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun database(@ApplicationContext context: Context): CatalogueDatabase =
-        Room.databaseBuilder(context, CatalogueDatabase::class.java, "catalogue.db").build()
+        Room.databaseBuilder(context, CatalogueDatabase::class.java, "catalogue.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
 
     @Provides
     @Singleton
     fun featuredStore(database: CatalogueDatabase): FeaturedStore =
         RoomFeaturedStore(database.featuredDao())
+
+    @Provides
+    @Singleton
+    fun wishlistStore(database: CatalogueDatabase): WishlistStore =
+        RoomWishlistStore(database.wishlistDao())
 }

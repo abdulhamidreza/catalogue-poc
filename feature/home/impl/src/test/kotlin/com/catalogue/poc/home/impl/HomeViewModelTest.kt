@@ -17,6 +17,8 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,12 +73,55 @@ class HomeViewModelTest {
         assertTrue(ready.snapshot.offline)
         assertTrue(ready.snapshot.products.size == 1)
     }
+
+    @Test
+    fun firstResumeDoesNotRefetchButLaterResumesDo() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val repository = FakeHomeRepository(HomeContent.Failed("We couldn't load featured products."))
+        val viewModel = HomeViewModel(repository)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
+        advanceUntilIdle()
+        viewModel.onResume()
+        advanceUntilIdle()
+        assertEquals(1, repository.calls)
+        viewModel.onResume()
+        advanceUntilIdle()
+        assertEquals(2, repository.calls)
+    }
+
+    @Test
+    fun refreshKeepsCategoriesAndTheBannerOnScreen() {
+        val shown = HomeContent.Ready(
+            HomeSnapshot(products = listOf(sample()), categories = listOf("electronics"), offline = true),
+        )
+        val cached = HomeContent.Ready(
+            HomeSnapshot(products = listOf(sample()), categories = emptyList(), offline = false, refreshing = true),
+        )
+        val merged = mergeHome(shown, cached) as HomeContent.Ready
+        assertEquals(listOf("electronics"), merged.snapshot.categories)
+        assertTrue(merged.snapshot.offline)
+        assertTrue(merged.snapshot.refreshing)
+    }
+
+    @Test
+    fun aFinishedRequestReplacesTheMergedState() {
+        val shown = HomeContent.Ready(
+            HomeSnapshot(products = listOf(sample()), categories = listOf("electronics"), offline = true),
+        )
+        val fresh = HomeContent.Ready(
+            HomeSnapshot(products = listOf(sample()), categories = listOf("jewelery"), offline = false),
+        )
+        assertEquals(fresh, mergeHome(shown, fresh))
+        assertFalse((mergeHome(shown, HomeContent.Loading) as HomeContent.Ready).snapshot.products.isEmpty())
+    }
 }
 
 private class FakeHomeRepository(initial: HomeContent) : HomeRepository {
     val next = MutableStateFlow(initial)
+    var calls = 0
 
     override fun featured(): Flow<HomeContent> = flow {
+        calls++
         emit(HomeContent.Loading)
         emit(next.value)
     }
