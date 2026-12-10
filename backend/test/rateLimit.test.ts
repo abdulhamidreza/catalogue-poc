@@ -11,6 +11,10 @@ const fixturePath = path.join(
   "../data/products.json",
 );
 
+const offlineImages = (async () => {
+  throw new Error("no network in tests");
+}) as typeof fetch;
+
 describe("rate limit", () => {
   it("returns 429 after the configured limit", async () => {
     const app = createApp({
@@ -21,6 +25,7 @@ describe("rate limit", () => {
       },
       products: new FixtureSource(fixturePath),
       mail: { async send() {} },
+      fetchImage: offlineImages,
     });
     const first = await request(app).get("/api/products/featured");
     const second = await request(app).get("/api/products/featured");
@@ -39,9 +44,31 @@ describe("rate limit", () => {
       },
       products: new FixtureSource(fixturePath),
       mail: { async send() {} },
+      fetchImage: offlineImages,
     });
     expect((await request(app).get("/health")).status).toBe(200);
     expect((await request(app).get("/api/products/featured")).status).toBe(200);
     expect((await request(app).get("/api/products/featured")).status).toBe(429);
+  });
+
+  it("limits images separately so tiles do not use up the router limit", async () => {
+    const app = createApp({
+      config: {
+        ...configFromEnv({}),
+        rateLimitMax: 1,
+        imageRateLimitMax: 3,
+        rateLimitWindowMs: 60_000,
+      },
+      products: new FixtureSource(fixturePath),
+      mail: { async send() {} },
+      fetchImage: async () => {
+        throw new Error("offline");
+      },
+    });
+    for (let i = 0; i < 3; i += 1) {
+      expect((await request(app).get("/api/products/3/image")).status).toBe(200);
+    }
+    expect((await request(app).get("/api/products/3/image")).status).toBe(429);
+    expect((await request(app).get("/api/products/featured")).status).toBe(200);
   });
 });

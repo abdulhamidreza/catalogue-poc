@@ -9,6 +9,8 @@ export type AppConfig = {
   rateLimitWindowMs: number;
   rateLimitMax: number;
   enquiryRateLimitMax: number;
+  imageRateLimitMax: number;
+  imageTimeoutMs: number;
 };
 
 function intFrom(value: string | undefined, fallback: number): number {
@@ -33,5 +35,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): AppConfig {
     rateLimitWindowMs: intFrom(env.RATE_LIMIT_WINDOW_MS, 60_000),
     rateLimitMax: intFrom(env.RATE_LIMIT_MAX, 60),
     enquiryRateLimitMax: intFrom(env.ENQUIRY_RATE_LIMIT_MAX, 10),
+    imageRateLimitMax: intFrom(env.IMAGE_RATE_LIMIT_MAX, 300),
+    imageTimeoutMs: intFrom(env.IMAGE_TIMEOUT_MS, 20_000),
   };
 }
