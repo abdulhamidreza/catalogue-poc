@@ -11,5 +11,7 @@ captures/
 *.aab
 backend/node_modules/
 backend/dist/
+backend/dist-lambda/
+backend/data/images/
 backend/.env
 .kotlin/

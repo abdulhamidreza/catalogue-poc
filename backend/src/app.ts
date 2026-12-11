@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import express, { type ErrorRequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import type { AppConfig } from "./config.js";
@@ -24,10 +23,7 @@ export type AppDeps = {
   fetchImage?: typeof fetch;
 };
 
-const placeholderPath = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../data/placeholder.png",
-);
+const placeholderPath = path.join(process.cwd(), "data/placeholder.png");
 const imagePath = /^\/products\/[^/]+\/image$/;
 let placeholder: Promise<Buffer> | undefined;
 
@@ -36,10 +32,22 @@ function placeholderImage(): Promise<Buffer> {
   return placeholder;
 }
 
+async function packagedImage(id: number): Promise<{ bytes: Buffer; type: string } | null> {
+  const file = path.join(process.cwd(), "data/images", `${id}.png`);
+  try {
+    return { bytes: await readFile(file), type: "image/png" };
+  } catch {
+    return null;
+  }
+}
+
 export function createApp(deps: AppDeps) {
   const images = new ImageCache(deps.fetchImage, deps.config.imageTimeoutMs);
   const app = express();
   app.disable("x-powered-by");
+  if (deps.config.trustProxy) {
+    app.set("trust proxy", 1);
+  }
   app.use(express.json({ limit: "32kb" }));
 
   app.get("/health", (_req, res) => {
@@ -132,7 +140,7 @@ export function createApp(deps: AppDeps) {
         res.status(404).json({ error: "Image not found." });
         return;
       }
-      const image = await images.get(product.image);
+      const image = (await packagedImage(id)) ?? (await images.get(product.image));
       if (!image) {
         res.setHeader("Content-Type", "image/png");
         res.setHeader("Cache-Control", "no-store");
