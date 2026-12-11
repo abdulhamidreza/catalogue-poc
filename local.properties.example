@@ -1,0 +1,4 @@
+# Copy to local.properties. Android Studio writes sdk.dir for you.
+# catalogue.baseUrl is the API the emulator calls. 10.0.2.2 is the host machine.
+sdk.dir=/Users/you/Library/Android/sdk
+catalogue.baseUrl=http://10.0.2.2:3000

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wishlist_title">Wish list</string>
+    <string name="wishlist_empty_title">Your wish list is empty</string>
+    <string name="wishlist_empty_body">Tap Save on a product to keep it here. Your wish list is stored on this device.</string>
+    <string name="wishlist_browse">Browse featured products</string>
+    <string name="wishlist_remove">Remove %1$s from wish list</string>
+    <plurals name="wishlist_count">
+        <item quantity="one">%1$d saved product</item>
+        <item quantity="other">%1$d saved products</item>
+    </plurals>
+</resources>

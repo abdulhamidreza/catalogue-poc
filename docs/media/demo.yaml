@@ -1,0 +1,69 @@
+# Script for docs/media/demo-phone.gif and demo-tablet.gif. Not part of the test suite.
+# Record with: adb shell screenrecord /sdcard/demo.mp4 & maestro test docs/media/demo.yaml
+appId: com.catalogue.poc
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Featured"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "category_electronics"
+- extendedWaitUntil:
+    visible: "Top rated"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn: "Back"
+- tapOn:
+    id: "tab_search"
+- tapOn:
+    id: "search_field"
+- inputText: "backpack"
+- tapOn:
+    id: "search_button"
+- extendedWaitUntil:
+    visible: "Fjallraven.*"
+    timeout: 20000
+- tapOn: "Fjallraven.*"
+- extendedWaitUntil:
+    visible:
+      id: "wishlist_button"
+    timeout: 20000
+- tapOn:
+    id: "wishlist_button"
+- assertVisible: "Saved"
+- tapOn:
+    id: "enquire_button"
+- tapOn:
+    id: "enquiry_name"
+- inputText: "Amina Shah"
+- tapOn:
+    id: "enquiry_email"
+- inputText: "amina@example.com"
+- tapOn:
+    id: "enquiry_message"
+- inputText: "Is this backpack in stock?"
+- tapOn:
+    text: "Got it"
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "enquiry_submit"
+    direction: DOWN
+- tapOn:
+    id: "enquiry_submit"
+- extendedWaitUntil:
+    visible: "Thank you"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "enquiry_continue"
+- tapOn:
+    id: "tab_saved"
+- assertVisible: "Fjallraven.*"
+- waitForAnimationToEnd:
+    timeout: 3000

@@ -1,0 +1,13 @@
+appId: com.catalogue.poc
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Electronics"
+    timeout: 20000
+- tapOn: "Electronics"
+- extendedWaitUntil:
+    visible: "Top rated"
+    timeout: 20000
+- assertVisible: "Also in this category"
+- tapOn: "Back"
+- assertVisible: "Featured"

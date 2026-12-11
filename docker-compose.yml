@@ -1,0 +1,25 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: 3000
+      FEATURED_PRODUCT_IDS: "11,12,3,18,5"
+      FAKESTORE_BASE_URL: https://fakestoreapi.com
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_FROM: catalogue@localhost
+      SALES_INBOX: sales@localhost
+      RATE_LIMIT_WINDOW_MS: 60000
+      RATE_LIMIT_MAX: 60
+      ENQUIRY_RATE_LIMIT_MAX: 10
+      IMAGE_RATE_LIMIT_MAX: 300
+      IMAGE_TIMEOUT_MS: 20000
+    depends_on:
+      - mailpit
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
